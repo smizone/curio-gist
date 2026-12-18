@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Curio — Gist & Knowledge Companion",
+  "version": "2.2.0",
+  "description": "Curio helps you capture, organize and connect discoveries. Gist summarizes any page privately, right in your browser.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Curio — Gist this page",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+G", "mac": "Alt+Shift+G" },
+      "description": "Open Curio and create a Gist of this page"
+    }
+  },
+  "options_page": "dashboard.html"
+}

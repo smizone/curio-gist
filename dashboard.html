@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7"><title>Curio · Personal Knowledge Space</title><link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-body">
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">c.</div><div><b>Curio</b><span>KNOWLEDGE COMPANION</span></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><span>⌂</span>Overview</button>
+      <button class="nav-item" data-view="library"><span>▤</span>Library <i id="navLibraryCount">0</i></button>
+      <button class="nav-item" data-view="favorites"><span>♡</span>Favorites <i id="navFavoriteCount">0</i></button>
+      <button class="nav-item" data-view="reading"><span>▱</span>Reading queue <i id="navReadingCount">0</i></button>
+      <button class="nav-item" data-view="collections"><span>▦</span>Collections <i id="navCollectionCount">0</i></button>
+      <button class="nav-item" data-view="planner"><span>◷</span>Planner <i id="navTaskCount">0</i></button>
+      <button class="nav-item" data-view="constellation"><span>✧</span>Constellation</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="privacy-dot"></div><div><b>Private by design</b><span>Stored on this device</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow" id="pageEyebrow">YOUR PERSONAL KNOWLEDGE SPACE</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="footnote">Gist any page with the Curio toolbar icon · Alt + Shift + G</span><button class="quiet-btn" id="demoBtn">＋ Add sample data</button><button class="quiet-btn" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="primary-btn" id="exportBtn">Export library <span>↗</span></button></div></header>
+
+    <section class="view active" id="view-overview">
+      <div class="welcome-card"><div class="welcome-copy"><span class="eyebrow light">A LITTLE MORE CURIOUS, EVERY DAY</span><h2>Collect what inspires you.<br><em>Make something of it.</em></h2><p>A calm space for the ideas you want to remember, explore and connect.</p><button class="welcome-link" data-go="library">Explore your library <span>→</span></button></div><div class="welcome-art" aria-hidden="true"><div class="halo halo-a"></div><div class="halo halo-b"></div><div class="planet">✳</div><span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">·</span><span class="star s4">✦</span></div></div>
+      <div class="stats-grid"><article class="stat-card"><span class="stat-icon">▤</span><div><b id="totalCount">0</b><span>Discoveries</span></div></article><article class="stat-card"><span class="stat-icon pink">♡</span><div><b id="favoriteCount">0</b><span>Favorites</span></div></article><article class="stat-card"><span class="stat-icon blue">✧</span><div><b id="topicCount">0</b><span>Curiosity themes</span></div></article><article class="stat-card"><span class="stat-icon green">◷</span><div><b id="openTaskCount">0</b><span>Open plans</span></div></article></div>
+      <div class="content-grid"><section class="panel"><div class="panel-head"><div><span class="eyebrow">SERENDIPITY ENGINE</span><h2>A connection to explore</h2></div><span class="subtle-pill">A fresh perspective</span></div><div id="serendipity" class="serendipity-body"><div class="empty-state">Save a few discoveries to find unexpected connections.</div></div></section><section class="panel"><div class="panel-head"><div><span class="eyebrow">YOUR NEXT STEP</span><h2>On your mind</h2></div><button class="inline-link" data-go="planner">Open planner →</button></div><div id="upcomingTasks" class="upcoming-list"><div class="empty-state">Your plans will appear here.</div></div></section></div>
+      <section class="panel daily-idea-panel"><div class="panel-head"><div><span class="eyebrow">A SMALL DAILY RITUAL</span><h2>One idea to explore</h2></div><span class="subtle-pill" id="dailyDate">TODAY</span></div><div id="dailyIdea"><div class="empty-state">Save a discovery to receive a daily idea to explore.</div></div></section>
+      <section class="panel report-panel"><div class="panel-head"><div><span class="eyebrow">A MOMENT TO REFLECT</span><h2>Your weekly curiosity note</h2></div><button class="quiet-btn" id="generateReport">Refresh ↻</button></div><div id="weeklyReport"><div class="empty-state">Your weekly note appears as you collect discoveries.</div></div><p class="footnote">Insights are generated locally from your saved material using transparent keyword rules, not a live AI model.</p></section>
+      <section class="panel mini-constellation"><div class="panel-head"><div><span class="eyebrow">KNOWLEDGE CONSTELLATION</span><h2>Your ideas, in orbit</h2></div><button class="inline-link" data-go="constellation">Open full map →</button></div><div id="constellationPreview" class="constellation"></div></section>
+    </section>
+
+    <section class="view" id="view-library"><div class="view-intro"><div><h2>Your collected sparks</h2><p>Every article, thought and idea worth keeping.</p></div><span class="count-label" id="libraryCount">0 saved</span></div><div class="toolbar"><input id="search" type="search" placeholder="⌕  Search discoveries, notes and ideas…"><select id="topicFilter"><option value="">All themes</option></select><select id="sortFilter"><option value="newest">Recently added</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option></select></div><div id="library" class="library-grid"></div></section>
+
+    <section class="view" id="view-favorites"><div class="view-intro"><div><h2>Your favorites</h2><p>The ideas you want to return to.</p></div><span class="count-label" id="favoritesCount">0 saved</span></div><div id="favorites" class="library-grid"></div></section>
+
+    <section class="view" id="view-reading"><div class="view-intro"><div><h2>Your reading queue</h2><p>Interesting things, ready when you are.</p></div><span class="count-label" id="readingCount">0 to read</span></div><div id="readingList" class="library-grid"></div></section>
+
+    <section class="view" id="view-collections"><div class="view-intro"><div><h2>Your collections</h2><p>Group discoveries into meaningful little libraries.</p></div><span class="count-label" id="collectionsCount">0 collections</span></div><form id="collectionForm" class="collection-composer"><input id="collectionName" maxlength="40" placeholder="Create a collection… e.g. AI & the Future" required><button class="primary-btn" type="submit">Create collection ＋</button></form><div id="collectionsList" class="collections-list"></div></section>
+
+    <section class="view" id="view-planner"><div class="view-intro"><div><h2>Curiosity planner</h2><p>Turn interesting discoveries into small, intentional next steps.</p></div><span class="count-label" id="plannerCount">0 open</span></div><form id="taskForm" class="task-composer"><div class="task-input-wrap"><label for="taskTitle">WHAT WOULD YOU LIKE TO EXPLORE?</label><input id="taskTitle" required maxlength="120" placeholder="e.g. Read more about human–AI trust"></div><div><label for="taskDue">DUE DATE</label><input id="taskDue" type="date"></div><div><label for="taskPriority">PRIORITY</label><select id="taskPriority"><option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option></select></div><button class="primary-btn" type="submit">Add plan ＋</button></form><div class="planner-tabs"><button class="planner-filter active" data-task-filter="open">To explore</button><button class="planner-filter" data-task-filter="done">Completed</button><button class="planner-filter" data-task-filter="all">All plans</button></div><div id="plannerList" class="planner-list"></div></section>
+
+    <section class="view" id="view-constellation"><div class="view-intro"><div><h2>Knowledge constellation</h2><p>See the themes emerging across your saved discoveries.</p></div><span class="count-label" id="constellationCount">0 themes</span></div><div class="constellation-shell"><div id="constellationFull" class="constellation constellation-large"></div><div id="topicChips" class="topic-chips"></div></div><p class="footnote">Each node represents a theme. Its size reflects the number of saved discoveries classified under that theme. Select a theme below to filter your library.</p></section>
+    <footer>Curio <span>·</span> A quieter place for a noisier internet.</footer>
+  </main>
+</div>
+<script src="dashboard.js"></script>
+</body></html>
