@@ -52,12 +52,15 @@ The new version uses browser-local storage rather than `chrome.storage`, so the 
 
 ## Use Gist
 
-- Click the Curio toolbar icon to open Gist and summarize the active page.
-- Or press **Alt + Shift + G** (on macOS, Chrome may require you to confirm/change the shortcut at `chrome://extensions/shortcuts`).
-- Choose Short, Key points or Detailed.
-- If the on-device model is downloadable, select **Download model**. The download starts only after that click.
-- Click a summary point to jump to the closest matching source passage.
-- Select **Copy Gist** to copy the page title, summary bullets and URL.
+Install in Chrome
+
+- Download the latest release or clone this repository.
+- Extract the downloaded ZIP file, if applicable.
+- Open chrome://extensions in Chrome.
+- Enable Developer mode.
+- Click Load unpacked.
+- Select the folder containing manifest.json.
+- Pin Curio to the Chrome toolbar.
 
 ## Files
 
@@ -73,3 +76,9 @@ The new version uses browser-local storage rather than `chrome.storage`, so the 
 - The built-in Summarizer API is browser-provided and may not be enabled or available on every Chrome installation. Gist falls back to offline mode on errors.
 - No browser-wide content script is installed. The popup injects `page.js` into the active tab only when opened.
 - Chrome blocks extension access to internal pages such as `chrome://` settings and the Chrome Web Store; those pages cannot be summarized.
+
+## Author
+
+- I am a technology and engineering leader exploring AI, software development and the intersection of technology and personal productivity.
+- Curio is a personal learning project built around a problem I experience in my everyday life.
+- Feedback, ideas and suggestions are welcome.
