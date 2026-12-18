@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Curio · Gist</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">c.</span><div><h1>Curio</h1><p>Gist · understand the page, faster.</p></div></div>
+      <button id="openLibrary" class="icon-button" title="Open Curio library" aria-label="Open Curio library">↗</button>
+    </header>
+    <nav class="mode-tabs" aria-label="Curio tools">
+      <button class="mode-tab active" id="gistTab" aria-selected="true">Gist <span>↘</span></button>
+      <button class="mode-tab" id="captureTab" aria-selected="false">Save to Curio <span>＋</span></button>
+    </nav>
+
+    <section id="gistView" class="view">
+      <div class="page-heading"><span class="eyebrow">PAGE BRIEFING</span><h2 id="pageTitle">Reading this page…</h2><p id="pageUrl" class="page-url"></p></div>
+      <div class="controls-row">
+        <div class="segmented" role="group" aria-label="Summary length">
+          <button data-length="short" class="selected" aria-pressed="true">Short</button>
+          <button data-length="medium" aria-pressed="false">Key points</button>
+          <button data-length="long" aria-pressed="false">Detailed</button>
+        </div>
+      </div>
+      <details class="cloud-panel" id="cloudPanel">
+        <summary>Cloud AI · Gemini</summary>
+        <p>Optional. Sends extracted page text to Google when you click Generate. Use public, non-sensitive pages only.</p>
+        <label for="cloudModel">Model</label>
+        <select id="cloudModel"></select>
+        <label for="cloudKey">Gemini API key <span>(not saved)</span></label>
+        <input id="cloudKey" type="password" autocomplete="off" placeholder="Paste your own key">
+        <button id="checkConnection" class="secondary-button connection-button">Check connection</button>
+        <div id="connectionResult" class="cloud-hint" role="status" hidden></div>
+        <div class="cloud-actions"><button id="cloudGenerate" class="primary-button">Generate with Gemini</button><button id="benchmarkBtn" class="secondary-button">Run benchmark</button></div>
+        <p class="cloud-hint">Choose Short, Key points or Detailed above. For faster answers, select a short passage (300+ characters). Keep this popup open while Gemini streams.</p>
+      </details>
+      <div id="cloudOutput" class="cloud-output" hidden>
+        <div id="cloudMetrics" class="cloud-metrics"></div>
+        <div id="cloudOverview" class="cloud-overview" hidden></div>
+        <details id="rawDetails" open><summary>Live JSON · unverified until validated</summary><pre id="streamText" aria-live="off"></pre></details>
+        <div id="jsonActions" hidden><div class="json-action-row"><button id="copyJsonBtn" class="secondary-button">Copy JSON</button><button id="downloadJsonBtn" class="primary-button">Download JSON</button></div><div id="jsonExportStatus" class="cloud-hint" role="status" aria-live="polite"></div></div>
+      </div>
+      <div class="engine-row"><span class="engine-dot"></span><span id="engineLabel">Offline mode</span><button id="refreshBtn" class="subtle-button">Refresh ↻</button></div>
+      <div id="status" class="status" role="status" aria-live="polite">Extracting readable content…</div>
+      <div id="downloadPanel" class="download-panel" hidden><div><strong>On-device AI is available to download</strong><p>The model runs in Chrome on your device. It is not sent to a server.</p><span id="downloadProgress"></span></div><button id="downloadBtn">Download model</button></div>
+      <ol id="summaryList" class="summary-list"></ol>
+      <div id="compression" class="compression" hidden><div class="compression-labels"><span>Original <b id="originalTime">—</b></span><span>Gist <b id="gistTime">—</b></span></div><div class="compression-track"><div id="compressionFill"></div></div><p id="compressionCaption"></p></div>
+      <div class="gist-actions"><button id="copyBtn" class="primary-button" disabled>Copy Gist</button><button id="retryOffline" class="secondary-button" hidden>Use offline summary</button></div>
+      <p class="privacy-line">Local mode stays on device · Cloud AI sends text only on request</p>
+    </section>
+
+    <section id="captureView" class="view" hidden>
+      <div class="page-heading"><span class="eyebrow">KEEP THIS DISCOVERY</span><h2>Save a spark of curiosity.</h2><p>Capture this page and any text you have selected.</p></div>
+      <label for="note">Your thought <span>(optional)</span></label>
+      <textarea id="note" rows="3" placeholder="What caught your attention?"></textarea>
+      <button id="saveBtn" class="primary-button">✦ Save this discovery</button>
+      <div id="saveStatus" class="status" role="status"></div>
+      <p class="privacy-line">Your Curio library stays in this browser.</p>
+    </section>
+  </main>
+  <script src="lib.js"></script>
+  <script src="ai.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

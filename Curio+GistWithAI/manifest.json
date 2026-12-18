@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Curio \u2014 Gist & Knowledge Companion",
+  "version": "3.0.6",
+  "description": "Capture and organize discoveries, with private local summaries and optional Gemini cloud AI.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Curio \u2014 Gist this page",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+G",
+        "mac": "Alt+Shift+G"
+      },
+      "description": "Open Curio and create a Gist of this page"
+    }
+  },
+  "options_page": "dashboard.html",
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ]
+}

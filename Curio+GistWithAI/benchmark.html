@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curio · AI Benchmark</title><link rel="stylesheet" href="benchmark.css"></head><body>
+<main><header><div class="mark">c.</div><div><h1>Curio · AI benchmark</h1><p>Run the same Gist tasks against two Gemini models.</p></div></header>
+<section class="panel"><h2>Run comparison</h2><p>10 reproducible synthetic passages, 20 planned model tasks. One validation retry and one temporary 503 recovery retry are allowed per task (up to 3 requests). No private pages or your Curio library are sent. API usage may be billed.</p>
+<div class="controls"><label>Gemini API key<input type="password" id="key" autocomplete="off" placeholder="Paste your own key"></label></div>
+<div class="controls model-controls"><label>Model A<select id="modelA"></select></label><label>Model B<select id="modelB"></select></label></div>
+<div class="controls"><button class="secondary" id="preflight">Quick live check</button><button id="run">Run both models</button><button class="secondary" id="stop" disabled>Stop after current task</button><button class="secondary" id="test">Test retry (mock)</button></div>
+<p class="hint">Quick live check sends one short synthetic task per selected model, with a 45-second timeout per attempt. It is separate from the benchmark and may use API tokens.</p><div id="preflightResult" role="status" hidden></div>
+<div id="status" role="status">Ready. Your key stays in this tab and is not saved.</div>
+<div id="testResult" role="status" hidden></div><progress id="progress" max="20" value="0"></progress>
+</section>
+<section class="panel"><div class="section-head"><div><h2>Comparison</h2><p>Measured on live requests only. Estimates use paid-tier list prices.</p></div><button id="export" disabled>Download results.md</button></div>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Tasks</th><th>Success</th><th>Valid JSON<br>first / final</th><th>Mean latency</th><th>Mean TTFT</th><th>Est. total USD</th></tr></thead><tbody id="summary"></tbody></table></div></section>
+<section class="panel"><h2>Individual tasks</h2><p>Success means a validated, source-backed response that contains the expected concepts. Click a task to inspect its output and errors.</p><div id="tasks"><p>Run the comparison to populate individual results.</p></div></section>
+<section class="panel"><h2>Baseline task set</h2><div id="baseline"></div></section>
+</main><script src="ai.js"></script><script src="baseline.js"></script><script src="benchmark.js"></script></body></html>
