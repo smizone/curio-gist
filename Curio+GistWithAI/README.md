@@ -1,6 +1,6 @@
-# Curio 3.0.6 — Gist & Personal Knowledge Companion
+# Curio  + Gist  with AI integration - A Personal Knowledge Companion with gemini (v3.0.6)
 
-Curio captures and connects your discoveries; Gist summarizes web pages. This Session 2 upgrade is built on Curio 2.2 **with the planner scheduling fix**. It preserves the library, favorites, collections, reading queue, planner, serendipity suggestions and knowledge constellation. No build step or third-party JavaScript dependency is required.
+Curio captures and connects your discoveries; Gist summarizes web pages. This Session 2 upgrade is built on Curio+Gist plugin **with the planner scheduling fix**. It preserves the library, favorites, collections, reading queue, planner, serendipity suggestions and knowledge constellation. No build step or third-party JavaScript dependency is required.
 
 ## Session 2 — live evaluation results
 
