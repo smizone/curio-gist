@@ -17,7 +17,7 @@ Curio combines a personal knowledge library with **Gist**, a one-click, privacy-
 - Opens when you click the Curio toolbar icon, or press **Alt + Shift + G**.
 - Extracts readable page content only after that user action; it does not run a content script on every site.
 - If you have selected at least 300 characters, it summarizes that selection instead of the whole page.
-- **Offline mode** always works without a model: it ranks the page's own sentences using term frequency and a modest early-position boost, removes near-duplicates, and returns the selected sentences in reading order.
+- **Offline mode** Offline mode works without an AI model on supported pages with sufficient readable text: it ranks the page's own sentences using term frequency and a modest early-position boost, removes near-duplicates, and returns the selected sentences in reading order.
 - **On-device AI** is used when Chrome exposes the built-in `Summarizer` API. The modes are Short (`tl;dr` / short), Key points (`key-points` / medium), and Detailed (`key-points` / long). If Chrome says the model is downloadable, Gist offers a button to start the download.
 - Any summary point can be clicked to locate the closest matching passage on the page, scroll to it, and highlight it briefly.
 - Shows original versus Gist reading time, an engine label, and a Copy Gist action.
@@ -32,7 +32,7 @@ Curio combines a personal knowledge library with **Gist**, a one-click, privacy-
 
 ## Privacy and permissions
 
-The manifest requests **only `activeTab` and `scripting`**. Gist does not make network requests, use analytics, or save page text or summaries. Page extraction happens only after the user opens the toolbar action or invokes the keyboard shortcut. The extension does not register an always-on content script.
+The manifest requests **only `activeTab` and `scripting`**. Gist does not make network requests, use analytics, or save page text or summaries. Gist does not send page content to external summarisation services. Chrome may download its optional on-device model. Page extraction happens only after the user opens the toolbar action or invokes the keyboard shortcut. The extension does not register an always-on content script.
 
 Curio's personal library is stored locally in the extension's own `localStorage`. This is separate from Gist's transient page text; Gist does not persist the page content.
 
@@ -56,7 +56,7 @@ The new version uses browser-local storage rather than `chrome.storage`, so the 
 - Or press **Alt + Shift + G** (on macOS, Chrome may require you to confirm/change the shortcut at `chrome://extensions/shortcuts`).
 - Choose Short, Key points or Detailed.
 - If the on-device model is downloadable, select **Download model**. The download starts only after that click.
-- Click a summary point to jump to its source passage.
+- Click a summary point to jump to the closest matching source passage.
 - Select **Copy Gist** to copy the page title, summary bullets and URL.
 
 ## Files
