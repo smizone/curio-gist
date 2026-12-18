@@ -1,4 +1,4 @@
-# Curio 2.2 — Gist & Personal Knowledge Companion
+# Curio + Gist — A Personal Knowledge Companion
 
 **Don't just browse. Connect the dots.**
 
