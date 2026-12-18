@@ -4,6 +4,13 @@
 
 Curio combines a personal knowledge library with **Gist**, a one-click, privacy-first page summarizer.
 
+## Why I built Curio
+
+- I often find myself opening multiple browser tabs, bookmarking interesting articles and saving ideas that I rarely revisit. Sometimes, all I need is a quick understanding of an article before deciding whether it deserves a deeper read.
+- I wanted to build something that I would genuinely use in my everyday life.
+- Curio brings together two things I wanted in a single browser extension: a quicker way to understand information and a better way to retain, organise and rediscover it. 
+- This project is also part of my hands-on journey into AI-assisted software development.
+
 ## What's included
 
 ### Gist — TL;DR for any page
