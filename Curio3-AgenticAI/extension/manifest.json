@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Curio 3.0 · Learning and Planning Agent",
+  "version": "3.0.9",
+  "description": "Capture, study and schedule discoveries with Gist and a local Python agent.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Curio — Gist this page",
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+G",
+        "mac": "Alt+Shift+G"
+      },
+      "description": "Open Curio and create a Gist of this page"
+    }
+  },
+  "options_page": "studio.html",
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "http://127.0.0.1/*"
+  ]
+}
